@@ -1,0 +1,9 @@
+#!/bin/sh
+# Lançador do ARA 199 — compila com cargo na primeira chamada.
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+BIN="$ROOT/bin/.ara199-bin"
+if [ ! -x "$BIN" ] || [ -n "$(find "$ROOT/src" -name '*.rs' -newer "$BIN" -print -quit)" ]; then
+  (cd "$ROOT" && cargo build --release --quiet && cp target/release/ara199 "$BIN")
+fi
+exec "$BIN" "$@"
