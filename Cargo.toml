@@ -1,0 +1,18 @@
+[package]
+name = "ara199"
+version = "1.0.0"
+edition = "2021"
+description = "ARA 199 Central Suprema de Fundamentos — catálogo e hub da família ARA 1xx, local e sem crates externas"
+license = "MIT"
+
+[lib]
+name = "ara199"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ara199"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+debug = false
